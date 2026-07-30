@@ -1,456 +1,435 @@
-/* =====================================
+/* ===================================================
    BVE Dashboard Operacional
-   Style Sheet v1.0
-   ===================================== */
+   CSS v1.1
+   =================================================== */
+
 
 * {
     box-sizing: border-box;
 }
 
+
 body {
 
     margin: 0;
+
+    background: #0b1220;
+
+    color: #ffffff;
 
     font-family:
         "Segoe UI",
         Arial,
         sans-serif;
 
-    background:
-        #101820;
-
-    color:
-        #ffffff;
-
-    height: 100vh;
-
-    overflow: hidden;
-}
-
-
-/* =========================
-   Cabeçalho
-   ========================= */
-
-header {
-
-    height: 70px;
-
-    background:
-        #17212b;
-
-    display:
-
-        flex;
-
-    align-items:
-
-        center;
-
-    justify-content:
-
-        space-between;
-
-    padding:
-
-        0 25px;
-
-    border-bottom:
-
-        2px solid #263746;
+    overflow-x: hidden;
 
 }
 
 
-.logo {
 
-    font-size:
-
-        24px;
-
-    font-weight:
-
-        bold;
-
-}
+/* ===============================
+   Barra superior
+   =============================== */
 
 
-.status {
+.topbar {
 
-    display:
+    height: 80px;
 
-        flex;
+    background: #162231;
 
-    gap:
+    display: flex;
 
-        15px;
+    align-items: center;
 
-    align-items:
+    justify-content: space-between;
 
-        center;
+    padding: 0 25px;
+
+    border-bottom: 2px solid #243b53;
 
 }
 
 
-.status span {
+.brand {
 
-    background:
+    font-size: 26px;
 
-        #263746;
-
-    padding:
-
-        8px 15px;
-
-    border-radius:
-
-        8px;
+    font-weight: bold;
 
 }
 
 
-/* =========================
+.clock-area {
+
+    text-align: center;
+
+}
+
+
+#date {
+
+    font-size: 14px;
+
+    color: #cbd5e1;
+
+}
+
+
+#clock {
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+}
+
+
+
+.system-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+
+.system-status span {
+
+    background: #064e3b;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+}
+
+
+
+/* ===============================
    Botões
-   ========================= */
+   =============================== */
 
 
-button,
-.links a {
+button {
 
-    background:
+    background: #2563eb;
 
-        #2563eb;
+    color: white;
 
-    color:
+    border: none;
 
-        white;
+    border-radius: 8px;
 
-    border:
+    padding: 10px 15px;
 
-        none;
+    cursor: pointer;
 
-    padding:
-
-        8px 14px;
-
-    border-radius:
-
-        6px;
-
-    cursor:
-
-        pointer;
-
-    text-decoration:
-
-        none;
-
-    transition:
-
-        0.2s;
+    font-size: 14px;
 
 }
 
 
-button:hover,
-.links a:hover {
+button:hover {
 
-    background:
-
-        #3b82f6;
-
-}
-
-
-/* =========================
-   Menu
-   ========================= */
-
-nav {
-
-    height:
-
-        55px;
-
-    background:
-
-        #111827;
-
-    display:
-
-        flex;
-
-    align-items:
-
-        center;
-
-    gap:
-
-        10px;
-
-    padding:
-
-        0 20px;
+    background: #3b82f6;
 
 }
 
 
 
-/* =========================
-   Área principal
-   ========================= */
+/* ===============================
+   Painel operacional
+   =============================== */
 
 
-main {
+.operational-panel {
 
-    height:
-
-        calc(100vh - 165px);
-
-    padding:
-
-        15px;
-
-    overflow:
-
-        auto;
-
-}
-
-
-.grid {
-
-    display:
-
-        grid;
+    display: grid;
 
     grid-template-columns:
+        repeat(5,1fr);
 
-        repeat(
-            3,
-            1fr
-        );
+    gap: 15px;
 
-    gap:
-
-        15px;
+    padding: 15px;
 
 }
 
 
 
-/* =========================
-   Cartões
-   ========================= */
+.indicator {
+
+    background: #172554;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:90px;
+
+    border:1px solid #334155;
+
+}
+
+
+
+.indicator strong {
+
+    margin-top:5px;
+
+    font-size:18px;
+
+}
+
+
+.indicator span {
+
+    color:#93c5fd;
+
+    margin-top:5px;
+
+}
+
+
+
+/* ===============================
+   Menu rápido
+   =============================== */
+
+
+.quick-menu {
+
+    display:flex;
+
+    gap:15px;
+
+    padding:10px 15px;
+
+    background:#111827;
+
+}
+
+
+
+.quick-menu a {
+
+    flex:1;
+
+    text-align:center;
+
+    padding:15px;
+
+    background:#1d4ed8;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+
+
+
+.quick-menu a:hover {
+
+    background:#2563eb;
+
+}
+
+
+
+/* ===============================
+   Dashboard
+   =============================== */
+
+
+.dashboard-grid {
+
+    padding:15px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+
+}
+
 
 
 .card {
 
-    background:
+    background:#17212b;
 
-        #1e293b;
+    border-radius:15px;
 
-    border:
+    overflow:hidden;
 
-        1px solid #334155;
+    min-height:280px;
 
-    border-radius:
-
-        12px;
-
-    overflow:
-
-        hidden;
-
-    min-height:
-
-        300px;
-
-    display:
-
-        flex;
-
-    flex-direction:
-
-        column;
-
-}
-
-
-.card-header {
-
-
-    height:
-
-        50px;
-
-
-    background:
-
-        #243447;
-
-
-    display:
-
-        flex;
-
-
-    align-items:
-
-        center;
-
-
-    justify-content:
-
-        space-between;
-
-
-    padding:
-
-        0 15px;
-
-}
-
-
-.card-header h2 {
-
-    font-size:
-
-        17px;
-
-    margin:
-
-        0;
-
-}
-
-
-.card-header a {
-
-
-    margin-left:
-
-        8px;
+    border:1px solid #334155;
 
 }
 
 
 
-/* =========================
-   Iframes
-   ========================= */
+.card header {
 
+    height:55px;
 
-iframe {
+    background:#243447;
 
-    width:
+    display:flex;
 
-        100%;
+    align-items:center;
 
-    height:
+    justify-content:space-between;
 
-        250px;
+    padding:0 15px;
 
-    border:
+    font-size:18px;
 
-        none;
-
-    background:
-
-        white;
+    font-weight:bold;
 
 }
 
 
 
-/* =========================
-   Links rápidos
-   ========================= */
+.system-box {
 
+    height:220px;
 
-.links {
+    display:flex;
 
-    display:
+    justify-content:center;
 
-        flex;
+    align-items:center;
 
-    flex-direction:
+    flex-direction:column;
 
-        column;
+    color:#cbd5e1;
 
-    gap:
-
-        12px;
-
-    padding:
-
-        20px;
+    text-align:center;
 
 }
 
 
 
-/* =========================
+.contacts ul {
+
+    list-style:none;
+
+    padding:20px;
+
+}
+
+
+.contacts li {
+
+    background:#1e293b;
+
+    margin-bottom:10px;
+
+    padding:12px;
+
+    border-radius:8px;
+
+}
+
+
+
+/* ===============================
    Rodapé
-   ========================= */
+   =============================== */
 
 
 footer {
 
+    height:40px;
 
-    height:
+    background:#162231;
 
-        40px;
+    display:flex;
 
+    align-items:center;
 
-    background:
+    justify-content:center;
 
-        #17212b;
+    color:#94a3b8;
 
-
-    display:
-
-        flex;
-
-
-    justify-content:
-
-        center;
-
-
-    align-items:
-
-        center;
-
-
-    font-size:
-
-        13px;
-
-
-    color:
-
-        #cbd5e1;
+    font-size:13px;
 
 }
 
 
 
-/* =========================
+/* ===============================
+   Modo TV
+   =============================== */
+
+
+.tv-mode .quick-menu,
+.tv-mode footer {
+
+    display:none;
+
+}
+
+
+.tv-mode .dashboard-grid {
+
+    height:calc(100vh - 160px);
+
+}
+
+
+
+.tv-mode .card {
+
+    min-height:350px;
+
+}
+
+
+
+/* ===============================
    Responsivo
-   ========================= */
+   =============================== */
 
 
 @media(max-width:1200px){
 
-    .grid {
+
+    .operational-panel {
 
         grid-template-columns:
+        repeat(3,1fr);
 
-            repeat(
-                2,
-                1fr
-            );
+    }
+
+
+    .dashboard-grid {
+
+        grid-template-columns:
+        repeat(2,1fr);
 
     }
 
@@ -460,73 +439,33 @@ footer {
 
 @media(max-width:700px){
 
-    header {
 
-        flex-direction:
+    .topbar {
 
-            column;
+        flex-direction:column;
 
-        height:
+        height:auto;
 
-            auto;
+        gap:10px;
 
-        padding:
-
-            15px;
+        padding:15px;
 
     }
 
 
-    .grid {
+    .operational-panel,
+    .dashboard-grid {
 
-        grid-template-columns:
-
-            1fr;
-
-    }
-
-
-    nav {
-
-        overflow:
-
-            auto;
+        grid-template-columns:1fr;
 
     }
 
-}
 
+    .quick-menu {
 
+        overflow-x:auto;
 
-/* =========================
-   Modo ecrã completo
-   ========================= */
+    }
 
-
-.fullscreen {
-
-    position:
-
-        fixed;
-
-    top:
-
-        0;
-
-    left:
-
-        0;
-
-    width:
-
-        100vw;
-
-    height:
-
-        100vh;
-
-    z-index:
-
-        9999;
 
 }
