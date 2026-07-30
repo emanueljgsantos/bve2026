@@ -1,0 +1,54 @@
+{
+
+    "vehicles": [
+
+        {
+
+            "name": "VFCI 01",
+
+            "type": "Incêndio Rural",
+
+            "status": "Disponível"
+
+        },
+
+
+        {
+
+            "name": "ABSC 01",
+
+            "type": "Ambulância",
+
+            "status": "Disponível"
+
+        },
+
+
+        {
+
+            "name": "VTTF",
+
+            "type": "Florestal",
+
+            "status": "Empenhada"
+
+        }
+
+
+    ],
+
+
+    "crew": {
+
+        "available": 4,
+
+        "commander": "Serviço"
+
+    },
+
+
+    "lastUpdate":
+
+    "30/07/2026 12:30"
+
+}
