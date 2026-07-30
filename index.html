@@ -19,25 +19,26 @@
 
 <header class="topbar">
 
-
 <div class="brand">
-
 🚒 BVE Dashboard Operacional
-
 </div>
 
 
 <div class="clock-area">
 
-<div id="date"></div>
+<div id="date">
+--
+</div>
 
-<div id="clock"></div>
+<div id="clock">
+--
+</div>
 
 </div>
 
 
-<div class="system-status">
 
+<div class="system-status">
 
 <span id="internetStatus">
 🟢 Internet
@@ -53,12 +54,18 @@
 ⛶ Full Screen
 </button>
 
-
 </div>
 
 
 </header>
 
+
+
+
+
+<!-- =============================
+     SITUAÇÃO OPERACIONAL
+============================= -->
 
 
 <section class="operational-panel">
@@ -69,14 +76,17 @@
 🔥
 
 <strong>
-PIR
+Risco Incêndio
 </strong>
 
-<span>
-A carregar
+
+<span id="riskLevel">
+A carregar...
 </span>
 
+
 </div>
+
 
 
 
@@ -85,14 +95,18 @@ A carregar
 ⚠️
 
 <strong>
-Alerta
+Estado Alerta
 </strong>
 
-<span>
-Normal
+
+<span id="alertLevel">
+A carregar...
 </span>
 
+
 </div>
+
+
 
 
 
@@ -104,11 +118,15 @@ Normal
 Temperatura
 </strong>
 
-<span>
+
+<span id="temperature">
 --
 </span>
 
+
 </div>
+
+
 
 
 
@@ -120,11 +138,15 @@ Temperatura
 Vento
 </strong>
 
-<span>
+
+<span id="wind">
 --
 </span>
 
+
 </div>
+
+
 
 
 
@@ -136,9 +158,11 @@ Vento
 Sistemas
 </strong>
 
-<span>
-OK
+
+<span id="systemState">
+A verificar
 </span>
+
 
 </div>
 
@@ -147,6 +171,12 @@ OK
 
 
 
+
+
+
+<!-- =============================
+     LINKS RÁPIDOS
+============================= -->
 
 
 <nav class="quick-menu">
@@ -160,6 +190,7 @@ target="_blank">
 </a>
 
 
+
 <a href="https://portalpem.inem.pt/Dashboard"
 target="_blank">
 
@@ -168,12 +199,16 @@ target="_blank">
 </a>
 
 
+
+
 <a href="https://bvermesinde.decimal.pt/decimalfire/"
 target="_blank">
 
 🚒 DECIMAL
 
 </a>
+
+
 
 
 <a href="https://www.ipma.pt/pt/riscoincendio/rcm.pt/"
@@ -190,59 +225,36 @@ target="_blank">
 
 
 
+
+
+
 <main class="dashboard-grid">
 
 
 
+
+
+<!-- Risco -->
+
+
 <section class="card">
 
 <header>
 
-🚒 DECIR
-
-<button onclick="openSystem('decir')">
-↗
-</button>
+🔥 Situação Incêndio Rural
 
 </header>
 
 
 <div class="system-box">
 
-Sistema ArcGIS DECIR
 
-<br>
+<div id="riskPanel">
 
-<button>
-Abrir Sistema
-</button>
+A carregar dados...
 
 </div>
 
-
-</section>
-
-
-
-
-
-
-<section class="card">
-
-<header>
-
-🚑 PEM INEM
-
-<button>
-↗
-</button>
-
-</header>
-
-
-<div class="system-box">
-
-Portal PEM
 
 </div>
 
@@ -255,46 +267,27 @@ Portal PEM
 
 
 
+<!-- Meteorologia -->
+
+
 <section class="card">
 
 <header>
 
-🚒 DECIMAL Fire
-
-<button>
-↗
-</button>
+🌦 Meteorologia Valongo
 
 </header>
 
 
 <div class="system-box">
 
-Gestão Operacional
+
+<div id="weatherPanel">
+
+A carregar dados...
 
 </div>
 
-
-</section>
-
-
-
-
-
-
-
-<section class="card">
-
-<header>
-
-🔥 Risco Incêndio
-
-</header>
-
-
-<div class="system-box">
-
-IPMA Risco Rural
 
 </div>
 
@@ -308,18 +301,27 @@ IPMA Risco Rural
 
 
 
+<!-- Recursos -->
+
+
 <section class="card">
 
 <header>
 
-🌦 Meteorologia
+🚒 Recursos Operacionais
 
 </header>
 
 
 <div class="system-box">
 
-IPMA Valongo
+
+<div id="resourcesPanel">
+
+A carregar dados...
+
+</div>
+
 
 </div>
 
@@ -330,6 +332,79 @@ IPMA Valongo
 
 
 
+
+
+
+<!-- Sistemas -->
+
+
+<section class="card">
+
+<header>
+
+📡 Estado Sistemas
+
+</header>
+
+
+<div class="system-box">
+
+
+<div id="systemsPanel">
+
+A verificar...
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- DECIR -->
+
+
+<section class="card">
+
+
+<header>
+
+🗺 DECIR Cartografia
+
+</header>
+
+
+<div class="system-box">
+
+
+<a href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR"
+target="_blank">
+
+Abrir Cartografia DECIR
+
+</a>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Contactos -->
 
 
 <section class="card contacts">
@@ -337,27 +412,36 @@ IPMA Valongo
 
 <header>
 
-📞 Contactos
+📞 Contactos Operacionais
 
 </header>
 
 
 <ul>
 
+
 <li>
 112
 </li>
+
 
 <li>
 CDOS Porto
 </li>
 
+
 <li>
 INEM
 </li>
 
+
 <li>
 Proteção Civil Municipal
+</li>
+
+
+<li>
+Comando
 </li>
 
 
@@ -365,6 +449,8 @@ Proteção Civil Municipal
 
 
 </section>
+
+
 
 
 
@@ -377,21 +463,11 @@ Proteção Civil Municipal
 
 <footer>
 
-
-BVE Dashboard Operacional
-
-|
-
-Versão 1.1
-
-|
-
+BVE Dashboard Operacional |
+Versão 1.2 |
 GitHub Pages
 
-
 </footer>
-
-
 
 
 
