@@ -1,0 +1,90 @@
+{
+    "dashboard": {
+        "name": "BVE Dashboard Operacional",
+        "organization": "Bombeiros Voluntários de Ermesinde",
+        "version": "1.0",
+        "theme": "dark",
+        "language": "pt-PT"
+    },
+
+    "settings": {
+
+        "automaticRefresh": true,
+
+        "refreshInterval": 300000,
+
+        "fullscreenEnabled": true
+
+    },
+
+    "systems": {
+
+        "decir": {
+
+            "name": "DECIR",
+            "type": "external",
+            "url": "https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR"
+
+        },
+
+
+        "pem": {
+
+            "name": "PEM INEM",
+            "type": "external",
+            "url": "https://portalpem.inem.pt/Dashboard"
+
+        },
+
+
+        "decimal": {
+
+            "name": "DECIMAL Fire",
+            "type": "external",
+            "url": "https://bvermesinde.decimal.pt/decimalfire/"
+
+        },
+
+
+        "ipmaRisco": {
+
+            "name": "IPMA Risco Incêndio",
+            "type": "external",
+            "url": "https://www.ipma.pt/pt/riscoincendio/rcm.pt/"
+
+        },
+
+
+        "ipmaTempo": {
+
+            "name": "IPMA Tempo Valongo",
+            "type": "external",
+            "url": "https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo"
+
+        },
+
+
+        "dashboardLocal": {
+
+            "name": "Dashboard Local",
+            "type": "external",
+            "url": "https://bvermesinde.github.io/dashboard"
+
+        }
+
+    },
+
+
+    "appearance": {
+
+        "showClock": true,
+
+        "showInternetStatus": true,
+
+        "showFooter": true,
+
+        "showQuickLinks": true
+
+    }
+
+}
