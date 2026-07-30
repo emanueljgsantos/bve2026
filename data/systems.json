@@ -1,0 +1,57 @@
+[
+
+{
+
+"name":"DECIR",
+
+"icon":"🚒",
+
+"status":"🟢 Disponível",
+
+"url":"https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR"
+
+},
+
+
+
+{
+
+"name":"PEM INEM",
+
+"icon":"🚑",
+
+"status":"🟢 Disponível",
+
+"url":"https://portalpem.inem.pt/Dashboard"
+
+},
+
+
+
+{
+
+"name":"DECIMAL Fire",
+
+"icon":"🚒",
+
+"status":"🟢 Disponível",
+
+"url":"https://bvermesinde.decimal.pt/decimalfire/"
+
+},
+
+
+
+{
+
+"name":"IPMA",
+
+"icon":"🌦",
+
+"status":"🟢 Disponível",
+
+"url":"https://www.ipma.pt"
+
+}
+
+]
