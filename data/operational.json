@@ -1,0 +1,41 @@
+{
+    "risk": {
+
+        "district": "Porto",
+
+        "municipality": "Valongo",
+
+        "level": "Elevado",
+
+        "source": "IPMA"
+
+    },
+
+
+    "alert": {
+
+        "state": "Normal",
+
+        "source": "ANEPC"
+
+    },
+
+
+    "weather": {
+
+        "temperature": "27 ºC",
+
+        "humidity": "45 %",
+
+        "wind": "18 km/h",
+
+        "direction": "NW"
+
+    },
+
+
+    "updated":
+
+    "30/07/2026 12:30"
+
+}
