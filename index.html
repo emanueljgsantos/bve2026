@@ -1,245 +1,404 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BVE Dashboard Operacional</title>
+<meta charset="UTF-8">
 
-    <link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BVE Dashboard Operacional</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
-<header>
 
-    <div class="logo">
-        🚒 BVE Dashboard Operacional
-    </div>
+<header class="topbar">
 
-    <div class="status">
 
-        <span id="internetStatus">
-            🟢 Online
-        </span>
+<div class="brand">
 
-        <span id="clock">
-            00:00:00
-        </span>
+🚒 BVE Dashboard Operacional
 
-        <button id="refreshAll">
-            ⟳ Atualizar
-        </button>
+</div>
 
-        <button id="fullscreen">
-            ⛶ Ecrã Completo
-        </button>
 
-    </div>
+<div class="clock-area">
+
+<div id="date"></div>
+
+<div id="clock"></div>
+
+</div>
+
+
+<div class="system-status">
+
+
+<span id="internetStatus">
+🟢 Internet
+</span>
+
+
+<button id="refreshAll">
+⟳ Atualizar
+</button>
+
+
+<button id="fullscreen">
+⛶ Full Screen
+</button>
+
+
+</div>
+
 
 </header>
 
-<nav>
 
-    <button data-target="decir">
-        🚒 DECIR
-    </button>
 
-    <button data-target="pem">
-        🚑 PEM
-    </button>
+<section class="operational-panel">
 
-    <button data-target="decimal">
-        🚒 DECIMAL
-    </button>
 
-    <button data-target="ipmaRisco">
-        🔥 Risco
-    </button>
+<div class="indicator">
 
-    <button data-target="ipmaTempo">
-        🌦 Tempo
-    </button>
+🔥
+
+<strong>
+PIR
+</strong>
+
+<span>
+A carregar
+</span>
+
+</div>
+
+
+
+<div class="indicator">
+
+⚠️
+
+<strong>
+Alerta
+</strong>
+
+<span>
+Normal
+</span>
+
+</div>
+
+
+
+<div class="indicator">
+
+🌡️
+
+<strong>
+Temperatura
+</strong>
+
+<span>
+--
+</span>
+
+</div>
+
+
+
+<div class="indicator">
+
+🌬️
+
+<strong>
+Vento
+</strong>
+
+<span>
+--
+</span>
+
+</div>
+
+
+
+<div class="indicator">
+
+📡
+
+<strong>
+Sistemas
+</strong>
+
+<span>
+OK
+</span>
+
+</div>
+
+
+</section>
+
+
+
+
+
+<nav class="quick-menu">
+
+
+<a href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR"
+target="_blank">
+
+🚒 DECIR
+
+</a>
+
+
+<a href="https://portalpem.inem.pt/Dashboard"
+target="_blank">
+
+🚑 PEM
+
+</a>
+
+
+<a href="https://bvermesinde.decimal.pt/decimalfire/"
+target="_blank">
+
+🚒 DECIMAL
+
+</a>
+
+
+<a href="https://www.ipma.pt/pt/riscoincendio/rcm.pt/"
+target="_blank">
+
+🔥 IPMA
+
+</a>
+
 
 </nav>
 
-<main>
 
-    <section class="grid">
 
-        <article class="card">
 
-            <div class="card-header">
 
-                <h2>🚒 DECIR</h2>
+<main class="dashboard-grid">
 
-                <div>
 
-                    <button onclick="reloadFrame('decirFrame')">
-                        ⟳
-                    </button>
 
-                    <a target="_blank"
-                       href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR">
-                        ↗
-                    </a>
+<section class="card">
 
-                </div>
+<header>
 
-            </div>
+🚒 DECIR
 
-            <iframe
-                id="decirFrame"
-                src="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR">
-            </iframe>
+<button onclick="openSystem('decir')">
+↗
+</button>
 
-        </article>
+</header>
 
-        <article class="card">
 
-            <div class="card-header">
+<div class="system-box">
 
-                <h2>🚑 PEM INEM</h2>
+Sistema ArcGIS DECIR
 
-                <div>
+<br>
 
-                    <button onclick="reloadFrame('pemFrame')">
-                        ⟳
-                    </button>
+<button>
+Abrir Sistema
+</button>
 
-                    <a target="_blank"
-                       href="https://portalpem.inem.pt/Dashboard">
-                        ↗
-                    </a>
+</div>
 
-                </div>
 
-            </div>
+</section>
 
-            <iframe
-                id="pemFrame"
-                src="https://portalpem.inem.pt/Dashboard">
-            </iframe>
 
-        </article>
 
-        <article class="card">
 
-            <div class="card-header">
 
-                <h2>🚒 DECIMAL Fire</h2>
 
-                <div>
+<section class="card">
 
-                    <button onclick="reloadFrame('decimalFrame')">
-                        ⟳
-                    </button>
+<header>
 
-                    <a target="_blank"
-                       href="https://bvermesinde.decimal.pt/decimalfire/">
-                        ↗
-                    </a>
+🚑 PEM INEM
 
-                </div>
+<button>
+↗
+</button>
 
-            </div>
+</header>
 
-            <iframe
-                id="decimalFrame"
-                src="https://bvermesinde.decimal.pt/decimalfire/">
-            </iframe>
 
-        </article>
+<div class="system-box">
 
-        <article class="card">
+Portal PEM
 
-            <div class="card-header">
+</div>
 
-                <h2>🔥 IPMA Risco</h2>
 
-                <div>
+</section>
 
-                    <button onclick="reloadFrame('riscoFrame')">
-                        ⟳
-                    </button>
 
-                    <a target="_blank"
-                       href="https://www.ipma.pt/pt/riscoincendio/rcm.pt/">
-                        ↗
-                    </a>
 
-                </div>
 
-            </div>
 
-            <iframe
-                id="riscoFrame"
-                src="https://www.ipma.pt/pt/riscoincendio/rcm.pt/">
-            </iframe>
 
-        </article>
 
-        <article class="card">
+<section class="card">
 
-            <div class="card-header">
+<header>
 
-                <h2>🌦 IPMA Tempo</h2>
+🚒 DECIMAL Fire
 
-                <div>
+<button>
+↗
+</button>
 
-                    <button onclick="reloadFrame('tempoFrame')">
-                        ⟳
-                    </button>
+</header>
 
-                    <a target="_blank"
-                       href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo">
-                        ↗
-                    </a>
 
-                </div>
+<div class="system-box">
 
-            </div>
+Gestão Operacional
 
-            <iframe
-                id="tempoFrame"
-                src="https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo">
-            </iframe>
+</div>
 
-        </article>
 
-        <article class="card">
+</section>
 
-            <div class="card-header">
 
-                <h2>🌍 Dashboard</h2>
 
-            </div>
 
-            <div class="links">
 
-                <a href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR" target="_blank">DECIR</a>
 
-                <a href="https://portalpem.inem.pt/Dashboard" target="_blank">PEM</a>
 
-                <a href="https://bvermesinde.decimal.pt/decimalfire/" target="_blank">DECIMAL</a>
+<section class="card">
 
-                <a href="https://www.ipma.pt" target="_blank">IPMA</a>
+<header>
 
-            </div>
+🔥 Risco Incêndio
 
-        </article>
+</header>
 
-    </section>
+
+<div class="system-box">
+
+IPMA Risco Rural
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<section class="card">
+
+<header>
+
+🌦 Meteorologia
+
+</header>
+
+
+<div class="system-box">
+
+IPMA Valongo
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="card contacts">
+
+
+<header>
+
+📞 Contactos
+
+</header>
+
+
+<ul>
+
+<li>
+112
+</li>
+
+<li>
+CDOS Porto
+</li>
+
+<li>
+INEM
+</li>
+
+<li>
+Proteção Civil Municipal
+</li>
+
+
+</ul>
+
+
+</section>
+
+
 
 </main>
 
+
+
+
+
+
 <footer>
 
-    BVE Dashboard Operacional • Versão 1.0
+
+BVE Dashboard Operacional
+
+|
+
+Versão 1.1
+
+|
+
+GitHub Pages
+
 
 </footer>
 
+
+
+
+
 <script src="script.js"></script>
 
+
 </body>
+
+
 </html>
