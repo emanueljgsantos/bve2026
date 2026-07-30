@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BVE Dashboard Operacional</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🚒 BVE Dashboard Operacional
+    </div>
+
+    <div class="status">
+
+        <span id="internetStatus">
+            🟢 Online
+        </span>
+
+        <span id="clock">
+            00:00:00
+        </span>
+
+        <button id="refreshAll">
+            ⟳ Atualizar
+        </button>
+
+        <button id="fullscreen">
+            ⛶ Ecrã Completo
+        </button>
+
+    </div>
+
+</header>
+
+<nav>
+
+    <button data-target="decir">
+        🚒 DECIR
+    </button>
+
+    <button data-target="pem">
+        🚑 PEM
+    </button>
+
+    <button data-target="decimal">
+        🚒 DECIMAL
+    </button>
+
+    <button data-target="ipmaRisco">
+        🔥 Risco
+    </button>
+
+    <button data-target="ipmaTempo">
+        🌦 Tempo
+    </button>
+
+</nav>
+
+<main>
+
+    <section class="grid">
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🚒 DECIR</h2>
+
+                <div>
+
+                    <button onclick="reloadFrame('decirFrame')">
+                        ⟳
+                    </button>
+
+                    <a target="_blank"
+                       href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <iframe
+                id="decirFrame"
+                src="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR">
+            </iframe>
+
+        </article>
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🚑 PEM INEM</h2>
+
+                <div>
+
+                    <button onclick="reloadFrame('pemFrame')">
+                        ⟳
+                    </button>
+
+                    <a target="_blank"
+                       href="https://portalpem.inem.pt/Dashboard">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <iframe
+                id="pemFrame"
+                src="https://portalpem.inem.pt/Dashboard">
+            </iframe>
+
+        </article>
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🚒 DECIMAL Fire</h2>
+
+                <div>
+
+                    <button onclick="reloadFrame('decimalFrame')">
+                        ⟳
+                    </button>
+
+                    <a target="_blank"
+                       href="https://bvermesinde.decimal.pt/decimalfire/">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <iframe
+                id="decimalFrame"
+                src="https://bvermesinde.decimal.pt/decimalfire/">
+            </iframe>
+
+        </article>
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🔥 IPMA Risco</h2>
+
+                <div>
+
+                    <button onclick="reloadFrame('riscoFrame')">
+                        ⟳
+                    </button>
+
+                    <a target="_blank"
+                       href="https://www.ipma.pt/pt/riscoincendio/rcm.pt/">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <iframe
+                id="riscoFrame"
+                src="https://www.ipma.pt/pt/riscoincendio/rcm.pt/">
+            </iframe>
+
+        </article>
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🌦 IPMA Tempo</h2>
+
+                <div>
+
+                    <button onclick="reloadFrame('tempoFrame')">
+                        ⟳
+                    </button>
+
+                    <a target="_blank"
+                       href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo">
+                        ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+            <iframe
+                id="tempoFrame"
+                src="https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo">
+            </iframe>
+
+        </article>
+
+        <article class="card">
+
+            <div class="card-header">
+
+                <h2>🌍 Dashboard</h2>
+
+            </div>
+
+            <div class="links">
+
+                <a href="https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR" target="_blank">DECIR</a>
+
+                <a href="https://portalpem.inem.pt/Dashboard" target="_blank">PEM</a>
+
+                <a href="https://bvermesinde.decimal.pt/decimalfire/" target="_blank">DECIMAL</a>
+
+                <a href="https://www.ipma.pt" target="_blank">IPMA</a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+
+    BVE Dashboard Operacional • Versão 1.0
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
