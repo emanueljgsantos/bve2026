@@ -1,25 +1,25 @@
 /* ===================================================
    BVE Dashboard Operacional
-   JavaScript v1.1
+   Script v1.2
    =================================================== */
 
 
-let dashboardConfig = {};
+let config = {};
 
 
-// ==================================================
+// ==========================================
 // Inicialização
-// ==================================================
+// ==========================================
+
 
 document.addEventListener(
     "DOMContentLoaded",
-    () => {
+    ()=>{
+
 
         loadConfig();
 
         updateClock();
-
-        checkInternet();
 
         setInterval(
             updateClock,
@@ -27,10 +27,14 @@ document.addEventListener(
         );
 
 
-        setInterval(
-            checkInternet,
-            15000
-        );
+        checkInternet();
+
+
+        loadOperationalData();
+
+        loadResources();
+
+        loadSystems();
 
 
     }
@@ -38,359 +42,470 @@ document.addEventListener(
 
 
 
-// ==================================================
-// Carregar configuração
-// ==================================================
+
+// ==========================================
+// Configuração
+// ==========================================
+
 
 async function loadConfig(){
 
-    try {
+
+try{
 
 
-        const response =
-            await fetch(
-                "config.json"
-            );
+const response =
+await fetch(
+"config.json"
+);
 
 
-        dashboardConfig =
-            await response.json();
+config =
+await response.json();
 
 
-        console.log(
-            "Configuração carregada",
-            dashboardConfig
-        );
+}
+
+catch(error){
+
+console.log(
+"Config não encontrada"
+);
 
 
-    }
+}
 
-    catch(error){
-
-        console.warn(
-            "Não foi possível carregar configuração",
-            error
-        );
-
-    }
 
 }
 
 
 
-// ==================================================
+// ==========================================
 // Relógio
-// ==================================================
+// ==========================================
+
 
 function updateClock(){
 
 
-    const now =
-        new Date();
+const now =
+new Date();
 
 
 
-    const date =
-        now.toLocaleDateString(
-            "pt-PT",
-            {
-
-                weekday:"long",
-
-                year:"numeric",
-
-                month:"long",
-
-                day:"numeric"
-
-            }
-        );
-
-
-    const time =
-        now.toLocaleTimeString(
-            "pt-PT"
-        );
+const date =
+now.toLocaleDateString(
+"pt-PT"
+);
 
 
 
-    const dateElement =
-        document.getElementById(
-            "date"
-        );
-
-
-    const clockElement =
-        document.getElementById(
-            "clock"
-        );
+const time =
+now.toLocaleTimeString(
+"pt-PT"
+);
 
 
 
-    if(dateElement){
-
-        dateElement.innerHTML =
-            date;
-
-    }
+document.getElementById(
+"date"
+).innerHTML=date;
 
 
 
-    if(clockElement){
+document.getElementById(
+"clock"
+).innerHTML=time;
 
-        clockElement.innerHTML =
-            time;
-
-    }
 
 
 }
 
 
 
-// ==================================================
+// ==========================================
 // Internet
-// ==================================================
+// ==========================================
+
 
 function checkInternet(){
 
 
-    const element =
-        document.getElementById(
-            "internetStatus"
-        );
-
-
-    if(!element)
-        return;
-
-
-
-    if(
-        navigator.onLine
-    ){
-
-        element.innerHTML =
-            "🟢 Internet Online";
-
-
-        element.style.background =
-            "#065f46";
-
-    }
-
-    else{
-
-
-        element.innerHTML =
-            "🔴 Sem Internet";
-
-
-        element.style.background =
-            "#991b1b";
-
-
-    }
-
-
-}
-
-
-
-// ==================================================
-// Atualizar tudo
-// ==================================================
-
-const refreshButton =
-    document.getElementById(
-        "refreshAll"
-    );
-
-
-if(refreshButton){
-
-
-refreshButton.addEventListener(
-    "click",
-    ()=>{
-
-
-        location.reload();
-
-
-    }
-);
-
-
-}
-
-
-
-// ==================================================
-// Full Screen
-// ==================================================
-
-const fullscreenButton =
-    document.getElementById(
-        "fullscreen"
-    );
-
-
-if(fullscreenButton){
-
-
-fullscreenButton.addEventListener(
-    "click",
-    ()=>{
-
-
-        if(
-            !document.fullscreenElement
-        ){
-
-            document.documentElement
-            .requestFullscreen();
-
-        }
-
-        else{
-
-
-            document.exitFullscreen();
-
-        }
-
-
-    }
-);
-
-
-}
-
-
-
-// ==================================================
-// Abrir sistemas
-// ==================================================
-
-function openSystem(system){
-
-
-    if(
-        dashboardConfig.systems &&
-        dashboardConfig.systems[system]
-    ){
-
-
-        window.open(
-
-            dashboardConfig.systems[system].url,
-
-            "_blank"
-
-        );
-
-
-    }
-
-}
-
-
-
-// ==================================================
-// Atualização automática
-// ==================================================
-
-function automaticRefresh(){
-
-
-    if(
-        dashboardConfig.settings &&
-        dashboardConfig.settings.automaticRefresh
-    ){
-
-
-        const interval =
-
-        dashboardConfig.settings.refreshInterval
-        ||
-        300000;
-
-
-
-        setInterval(
-
-            ()=>{
-
-                console.log(
-                    "Atualização automática"
-                );
-
-
-                location.reload();
-
-
-            },
-
-            interval
-
-        );
-
-
-    }
-
-}
-
-
-setTimeout(
-    automaticRefresh,
-    2000
+const status =
+document.getElementById(
+"internetStatus"
 );
 
 
 
-// ==================================================
-// Atalho modo TV
-// ==================================================
-
-document.addEventListener(
-    "keydown",
-    (event)=>{
+if(navigator.onLine){
 
 
-        if(
-            event.key === "F11"
-        ){
+status.innerHTML =
+"🟢 Internet Online";
 
 
-            event.preventDefault();
+}
+
+else{
 
 
-            document.body
-            .classList
-            .toggle(
-                "tv-mode"
-            );
+status.innerHTML =
+"🔴 Sem Internet";
 
 
-        }
+}
 
 
-    }
+}
+
+
+window.addEventListener(
+"online",
+checkInternet
+);
+
+
+window.addEventListener(
+"offline",
+checkInternet
 );
 
 
 
-// ==================================================
-// Informação de sistema
-// ==================================================
+
+// ==========================================
+// Dados operacionais
+// ==========================================
+
+
+async function loadOperationalData(){
+
+
+try{
+
+
+const response =
+await fetch(
+"data/operational.json"
+);
+
+
+
+const data =
+await response.json();
+
+
+
+document.getElementById(
+"riskLevel"
+).innerHTML =
+
+data.risk.level;
+
+
+
+document.getElementById(
+"alertLevel"
+).innerHTML =
+
+data.alert.state;
+
+
+
+
+document.getElementById(
+"riskPanel"
+).innerHTML =
+
+
+`
+<strong>
+${data.risk.district}
+</strong>
+
+<br>
+
+Concelho:
+${data.risk.municipality}
+
+<br><br>
+
+🔥 Perigo:
+${data.risk.level}
+
+<br><br>
+
+Atualizado:
+${data.updated}
+
+`;
+
+
+
+}
+
+catch(error){
+
 
 console.log(
+"Erro dados operacionais",
+error
+);
+
+
+}
+
+
+}
+
+
+
+
+// ==========================================
+// Recursos
+// ==========================================
+
+
+async function loadResources(){
+
+
+try{
+
+
+const response =
+await fetch(
+"data/resources.json"
+);
+
+
+
+const data =
+await response.json();
+
+
+
+let html="";
+
+
+
+data.vehicles.forEach(
+vehicle=>{
+
+
+html +=
+
 `
-=================================
-BVE Dashboard Operacional
-Versão 1.1
-Sistema iniciado
-=================================
+<div>
+
+🚒 ${vehicle.name}
+
+<br>
+
+Estado:
+
+<strong>
+${vehicle.status}
+</strong>
+
+</div>
+
+<hr>
+
+`;
+
+
+}
+
+);
+
+
+
+html +=
+
 `
+👨‍🚒 Bombeiros disponíveis:
+
+${data.crew.available}
+
+`;
+
+
+
+document.getElementById(
+"resourcesPanel"
+).innerHTML =
+html;
+
+
+
+}
+
+catch(error){
+
+
+console.log(
+"Erro recursos"
+);
+
+
+}
+
+
+}
+
+
+
+// ==========================================
+// Sistemas
+// ==========================================
+
+
+async function loadSystems(){
+
+
+try{
+
+
+const response =
+await fetch(
+"data/systems.json"
+);
+
+
+
+const systems =
+await response.json();
+
+
+
+let html="";
+
+
+
+systems.forEach(
+system=>{
+
+
+html +=
+
+`
+<div>
+
+${system.icon}
+
+${system.name}
+
+<br>
+
+${system.status}
+
+</div>
+
+<hr>
+
+`;
+
+
+
+}
+
+);
+
+
+
+document.getElementById(
+"systemsPanel"
+).innerHTML =
+html;
+
+
+
+document.getElementById(
+"systemState"
+).innerHTML =
+"🟢 Operacional";
+
+
+
+}
+
+catch(error){
+
+
+document.getElementById(
+"systemState"
+).innerHTML =
+"🔴 Erro";
+
+
+}
+
+
+}
+
+
+
+// ==========================================
+// Atualização manual
+// ==========================================
+
+
+document
+.getElementById(
+"refreshAll"
+)
+.addEventListener(
+"click",
+()=>{
+
+
+loadOperationalData();
+
+loadResources();
+
+loadSystems();
+
+
+}
+
+);
+
+
+
+
+// ==========================================
+// Full Screen
+// ==========================================
+
+
+document
+.getElementById(
+"fullscreen"
+)
+.addEventListener(
+"click",
+()=>{
+
+
+if(!document.fullscreenElement){
+
+
+document.documentElement
+.requestFullscreen();
+
+
+}
+
+else{
+
+
+document.exitFullscreen();
+
+
+}
+
+
+}
+
 );
