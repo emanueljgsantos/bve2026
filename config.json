@@ -1,29 +1,49 @@
 {
     "dashboard": {
+
         "name": "BVE Dashboard Operacional",
+
         "organization": "Bombeiros Voluntários de Ermesinde",
-        "version": "1.0",
-        "theme": "dark",
+
+        "version": "1.1",
+
+        "location": "Ermesinde",
+
         "language": "pt-PT"
+
     },
+
 
     "settings": {
 
+
         "automaticRefresh": true,
+
 
         "refreshInterval": 300000,
 
-        "fullscreenEnabled": true
+
+        "fullscreenEnabled": true,
+
+
+        "tvMode": true
+
 
     },
 
+
     "systems": {
+
 
         "decir": {
 
-            "name": "DECIR",
-            "type": "external",
-            "url": "https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR"
+            "name": "DECIR - ArcGIS",
+
+            "category": "Operações",
+
+            "url": "https://experience.arcgis.com/experience/efb73327f60440a4b9bbc577942057fe/page/FMDECIR",
+
+            "icon": "🚒"
 
         },
 
@@ -31,8 +51,12 @@
         "pem": {
 
             "name": "PEM INEM",
-            "type": "external",
-            "url": "https://portalpem.inem.pt/Dashboard"
+
+            "category": "Emergência Médica",
+
+            "url": "https://portalpem.inem.pt/Dashboard",
+
+            "icon": "🚑"
 
         },
 
@@ -40,51 +64,136 @@
         "decimal": {
 
             "name": "DECIMAL Fire",
-            "type": "external",
-            "url": "https://bvermesinde.decimal.pt/decimalfire/"
+
+            "category": "Gestão Operacional",
+
+            "url": "https://bvermesinde.decimal.pt/decimalfire/",
+
+            "icon": "🚒"
 
         },
 
 
         "ipmaRisco": {
 
-            "name": "IPMA Risco Incêndio",
-            "type": "external",
-            "url": "https://www.ipma.pt/pt/riscoincendio/rcm.pt/"
+            "name": "IPMA - Risco Incêndio Rural",
+
+            "category": "Meteorologia",
+
+            "url": "https://www.ipma.pt/pt/riscoincendio/rcm.pt/",
+
+            "icon": "🔥"
 
         },
 
 
         "ipmaTempo": {
 
-            "name": "IPMA Tempo Valongo",
-            "type": "external",
-            "url": "https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo"
+            "name": "IPMA - Tempo Valongo",
+
+            "category": "Meteorologia",
+
+            "url": "https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Porto&Valongo",
+
+            "icon": "🌦"
 
         },
 
 
-        "dashboardLocal": {
+        "dashboard": {
 
             "name": "Dashboard Local",
-            "type": "external",
-            "url": "https://bvermesinde.github.io/dashboard"
+
+            "category": "Sistema",
+
+            "url": "https://bvermesinde.github.io/dashboard",
+
+            "icon": "🖥"
 
         }
+
 
     },
 
 
-    "appearance": {
+    "operationalStatus": {
 
-        "showClock": true,
 
-        "showInternetStatus": true,
+        "showRisk": true,
 
-        "showFooter": true,
+        "showAlert": true,
 
-        "showQuickLinks": true
+        "showWeather": true,
+
+        "showSystems": true
+
+
+    },
+
+
+    "contacts": [
+
+
+        {
+
+            "name": "Número Nacional Emergência",
+
+            "value": "112",
+
+            "type": "emergency"
+
+        },
+
+
+        {
+
+            "name": "CDOS Porto",
+
+            "value": "",
+
+            "type": "operational"
+
+        },
+
+
+        {
+
+            "name": "INEM",
+
+            "value": "112",
+
+            "type": "medical"
+
+        },
+
+
+        {
+
+            "name": "Proteção Civil Municipal",
+
+            "value": "",
+
+            "type": "civil"
+
+        }
+
+
+    ],
+
+
+    "theme": {
+
+
+        "mode": "dark",
+
+        "primaryColor": "#2563eb",
+
+        "alertColor": "#dc2626",
+
+        "successColor": "#16a34a"
+
 
     }
+
 
 }
